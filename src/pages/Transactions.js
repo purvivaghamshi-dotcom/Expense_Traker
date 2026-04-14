@@ -11,7 +11,7 @@ function Transactions() {
 
   const fetchData = useCallback(async () => {
     const res = await axios.get(
-      `http://localhost:5000/api/transactions?userId=${user._id}`
+      `https://expense-traker-backend.vercel.app/api/transactions?userId=${user._id}`
     );
     setData(res.data);
   }, [user._id]);
@@ -21,7 +21,7 @@ function Transactions() {
   }, [fetchData]);
 
   const addTxn = async () => {
-    await axios.post("http://localhost:5000/api/transactions", {
+    await axios.post("https://expense-traker-backend.vercel.app/api/transactions", {
       title,
       amount: Number(amount),
       type,
@@ -34,7 +34,7 @@ function Transactions() {
   };
 
   const deleteTxn = async (id) => {
-    await axios.delete(`http://localhost:5000/api/transactions/${id}`);
+    await axios.delete(`https://expense-traker-backend.vercel.app/api/transactions/${id}`);
     fetchData();
   };
 

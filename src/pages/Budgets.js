@@ -10,7 +10,7 @@ function Budgets() {
 
   const fetchData = useCallback(async () => {
     const res = await axios.get(
-      `http://localhost:5000/api/budgets?userId=${user._id}`
+      `https://expense-traker-backend.vercel.app/api/budgets?userId=${user._id}`
     );
     setData(res.data);
   }, [user._id]);
@@ -20,7 +20,7 @@ function Budgets() {
   }, [fetchData]);
 
   const addBudget = async () => {
-    await axios.post("http://localhost:5000/api/budgets", {
+    await axios.post("https://expense-traker-backend.vercel.app/api/budgets", {
       category,
       limit: Number(limit),
       userId: user._id
@@ -32,7 +32,7 @@ function Budgets() {
   };
 
   const deleteBudget = async (id) => {
-    await axios.delete(`http://localhost:5000/api/budgets/${id}`);
+    await axios.delete(`https://expense-traker-backend.vercel.app/api/budgets/${id}`);
     fetchData();
   };
 

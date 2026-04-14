@@ -12,19 +12,19 @@ function Dashboard() {
   const fetchAll = useCallback(async () => {
     try {
       const bal = await axios.get(
-        `http://localhost:5000/api/balance?userId=${user._id}`
+        `https://expense-traker-backend.vercel.app/api/balance?userId=${user._id}`
       );
 
       const txn = await axios.get(
-        `http://localhost:5000/api/transactions?userId=${user._id}`
+        `https://expense-traker-backend.vercel.app/api/transactions?userId=${user._id}`
       );
 
       const bud = await axios.get(
-        `http://localhost:5000/api/budgets?userId=${user._id}`
+        `https://expense-traker-backend.vercel.app/api/budgets?userId=${user._id}`
       );
 
       const split = await axios.get(
-        `http://localhost:5000/api/splits?userId=${user._id}`
+        `https://expense-traker-backend.vercel.app/api/splits?userId=${user._id}`
       );
 
       setBalance(bal.data?.amount || 0);

@@ -12,7 +12,7 @@ function AdminUsers() {
 
   const loadUsers = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/admin/users");
+      const res = await axios.get("https://expense-traker-backend.vercel.app/api/admin/users");
       setUsers(res.data);
     } catch (err) {
       console.log("API ERROR:", err.message);

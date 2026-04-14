@@ -14,7 +14,7 @@ function AdminUserDetail() {
       setLoading(true);
 
       const res = await axios.get(
-        `http://localhost:5000/api/admin/user/${id}`
+        `https://expense-traker-backend.vercel.app/api/admin/user/${id}`
       );
 
       setData(res.data);
@@ -44,7 +44,7 @@ function AdminUserDetail() {
       if (!confirmDelete) return;
 
       await axios.delete(
-        `http://localhost:5000/api/admin/user/${id}`
+        `https://expense-traker-backend.vercel.app/admin/user/${id}`
       );
 
       alert("Profile deleted successfully ✅");

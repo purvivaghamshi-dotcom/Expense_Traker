@@ -13,7 +13,7 @@ function Register() {
 
   const handleRegister = async () => {
     try {
-      await axios.post("http://localhost:5000/api/auth/register", form);
+      await axios.post("https://expense-traker-backend.vercel.app/api/auth/register", form);
       alert("Registered Successfully ✅");
       navigate("/login");
     } catch (err) {

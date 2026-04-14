@@ -14,7 +14,7 @@ function Splitwise() {
   const fetchData = useCallback(async () => {
     try {
       const res = await axios.get(
-        `http://localhost:5000/api/splits?userId=${user._id}`
+        `https://expense-traker-backend.vercel.app/api/splits?userId=${user._id}`
       );
 
       setSplits(res.data || []);
@@ -37,7 +37,7 @@ function Splitwise() {
       settled: false
     }));
 
-    await axios.post("http://localhost:5000/api/splits", {
+    await axios.post("https://expense-traker-backend.vercel.app/api/splits", {
       title,
       totalAmount: Number(amount),
       paidBy,
@@ -54,7 +54,7 @@ function Splitwise() {
   };
 
   const settle = async (id) => {
-    await axios.delete(`http://localhost:5000/api/splits/${id}`);
+    await axios.delete(`https://expense-traker-backend.vercel.app/api/splits/${id}`);
     fetchData();
   };
 
